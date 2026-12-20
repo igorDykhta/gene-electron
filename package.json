@@ -1,0 +1,52 @@
+{
+  "name": "gene-electron",
+  "productName": "Register",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local parish register indexing and genealogical research",
+  "repository": "https://github.com/igorDykhta/gene-electron.git",
+  "main": "dist-electron/electron/main.js",
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "yarn build:electron && tsc -p tsconfig.json && vite build",
+    "start": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "dev": "yarn build:electron && concurrently -k -s first \"vite --host 127.0.0.1 --port 5175 --strictPort\" \"wait-on http-get://127.0.0.1:5175 && env -u ELECTRON_RUN_AS_NODE GENE_DEV=1 electron .\"",
+    "migrate": "yarn build:electron && node dist-electron/src-electron/migrate.js",
+    "verify": "yarn build:electron && node dist-electron/src-electron/migrate.js --verify",
+    "mcp": "node dist-electron/src-electron/mcp.js",
+    "test": "yarn build:electron && node --test tests/*.test.cjs",
+    "test:electron": "yarn build && node tests/run.cjs",
+    "format": "prettier --write src electron src-electron tests vite.config.mts scripts",
+    "package:mac": "yarn build && node scripts/package-mac.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@sqlrooms/ui": "0.28.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.577.0",
+    "pdfjs-dist": "^5.5.207",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/leaflet": "^1.9.21",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "electron": "41.6.1",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.3",
+    "wait-on": "^9.0.4",
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
